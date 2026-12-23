@@ -1,0 +1,35 @@
+{
+  "as_of_date": "2026-12-21",
+  "files_read": [
+    "SKYPOINTS_MEMBERS_20240115.txt",
+    "IND.csv",
+    "USA.csv",
+    "AUS.xlsx",
+    "SKYPOINTS_REDEMPTIONS_20240115.json"
+  ],
+  "files_rejected": [],
+  "member_records_read": 14,
+  "member_records_rejected": 1,
+  "member_records_staged": 13,
+  "member_records_superseded": 1,
+  "current_members": 12,
+  "country_tables": {
+    "Table_USA": 3,
+    "Table_India": 4,
+    "Table_Philippines": 1,
+    "Table_Canada": 1,
+    "Table_Australia": 3
+  },
+  "redemption_transactions": 2,
+  "issues_by_severity": {
+    "ERROR": 1,
+    "INFO": 1,
+    "WARN": 4
+  },
+  "issues_by_rule": {
+    "COUNTRY_CODE_NON_STANDARD": 2,
+    "INVALID_DATE": 1,
+    "MEMBER_ID_LENGTH_ANOMALY": 2,
+    "MEMBER_MOVED_COUNTRY": 1
+  }
+}

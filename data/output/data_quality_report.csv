@@ -1,0 +1,7 @@
+severity,rule,source_file,row_number,record_key,field,value,message
+ERROR,INVALID_DATE,AUS.xlsx,3,Jonnathan,enrollment_date,2021-13-13,enrollment_date: '2021-13-13' is not a valid calendar date (month must be in 1..12)
+WARN,COUNTRY_CODE_NON_STANDARD,SKYPOINTS_MEMBERS_20240115.txt,4,Mateo,country,PHIL,'PHIL' is not ISO 3166-1 alpha-3; normalised to 'PHL'
+WARN,MEMBER_ID_LENGTH_ANOMALY,SKYPOINTS_MEMBERS_20240115.txt,5,Nora,member_id,22345,Member ID has 5 characters; most IDs in this file have 6 (possible truncation)
+WARN,COUNTRY_CODE_NON_STANDARD,SKYPOINTS_MEMBERS_20240115.txt,6,Jacob,country,AU,'AU' is not ISO 3166-1 alpha-3; normalised to 'AUS'
+WARN,MEMBER_ID_LENGTH_ANOMALY,SKYPOINTS_MEMBERS_20240115.txt,6,Jacob,member_id,2256,Member ID has 4 characters; most IDs in this file have 6 (possible truncation)
+INFO,MEMBER_MOVED_COUNTRY,USA.csv,4,Mike,member_name,Mike,member moved USA -> AUS; superseded by AUS.xlsx row 2 (last flight 2022-08-01)

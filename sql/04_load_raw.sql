@@ -1,0 +1,50 @@
+-- =============================================================================
+-- 04. Land the daily files into RAW
+-- =============================================================================
+-- Demo (SnowSQL / Snowflake CLI) - upload the sample files to the internal stage:
+--   PUT file://data/input/SKYPOINTS_MEMBERS_20240115.txt      @SKYPOINTS.RAW.SKYPOINTS_LANDING AUTO_COMPRESS=TRUE;
+--   PUT file://data/input/SKYPOINTS_REDEMPTIONS_20240115.json @SKYPOINTS.RAW.SKYPOINTS_LANDING AUTO_COMPRESS=TRUE;
+-- In production the same COPY statements run inside Snowpipe (see 10_orchestration.sql).
+-- COPY keeps per-file load metadata for 64 days, so re-running it never loads
+-- the same file twice.
+-- =============================================================================
+USE DATABASE SKYPOINTS;
+
+COPY INTO RAW.MEMBER_PROFILE_RAW (RAW_LINE, SOURCE_FILE, SOURCE_ROW_NUMBER, FILE_LAST_MODIFIED)
+FROM (
+    SELECT $1, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER, METADATA$FILE_LAST_MODIFIED
+    FROM @RAW.SKYPOINTS_LANDING
+)
+PATTERN = '.*SKYPOINTS_MEMBERS_[0-9]{8}.*'
+FILE_FORMAT = (FORMAT_NAME = 'RAW.FF_MEMBER_PROFILE_LINE')
+ON_ERROR = 'CONTINUE';
+
+COPY INTO RAW.REDEMPTION_FEED_RAW (PAYLOAD, SOURCE_FILE, SOURCE_ROW_NUMBER, FILE_LAST_MODIFIED)
+FROM (
+    SELECT $1, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER, METADATA$FILE_LAST_MODIFIED
+    FROM @RAW.SKYPOINTS_LANDING
+)
+PATTERN = '.*SKYPOINTS_REDEMPTIONS_[0-9]{8}.*'
+FILE_FORMAT = (FORMAT_NAME = 'RAW.FF_REDEMPTION_JSON')
+ON_ERROR = 'CONTINUE';
+
+-- Register newly landed files (status LANDED) so each file is processed once.
+INSERT INTO RAW.FILE_AUDIT (SOURCE_FILE, FEED_TYPE, FILE_BUSINESS_DATE, ROWS_LOADED, STATUS)
+SELECT r.SOURCE_FILE,
+       'MEMBER_PROFILE',
+       TRY_TO_DATE(REGEXP_SUBSTR(r.SOURCE_FILE, '_([0-9]{8})(_[0-9]{6,8})?[.]', 1, 1, 'e', 1), 'YYYYMMDD'),
+       COUNT(*),
+       'LANDED'
+FROM RAW.MEMBER_PROFILE_RAW r
+WHERE NOT EXISTS (SELECT 1 FROM RAW.FILE_AUDIT a WHERE a.SOURCE_FILE = r.SOURCE_FILE)
+GROUP BY r.SOURCE_FILE;
+
+INSERT INTO RAW.FILE_AUDIT (SOURCE_FILE, FEED_TYPE, FILE_BUSINESS_DATE, ROWS_LOADED, STATUS)
+SELECT r.SOURCE_FILE,
+       'REDEMPTION',
+       TRY_TO_DATE(REGEXP_SUBSTR(r.SOURCE_FILE, '_([0-9]{8})(_[0-9]{6,8})?[.]', 1, 1, 'e', 1), 'YYYYMMDD'),
+       COUNT(*),
+       'LANDED'
+FROM RAW.REDEMPTION_FEED_RAW r
+WHERE NOT EXISTS (SELECT 1 FROM RAW.FILE_AUDIT a WHERE a.SOURCE_FILE = r.SOURCE_FILE)
+GROUP BY r.SOURCE_FILE;

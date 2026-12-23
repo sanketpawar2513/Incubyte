@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skypoints-etl"
+version = "1.0.0"
+description = "SkyPoints loyalty member ETL: validation, staging, per-country split and redemption feed"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+skypoints-etl = "skypoints_etl.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

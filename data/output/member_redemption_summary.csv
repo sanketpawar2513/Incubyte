@@ -1,0 +1,13 @@
+member_name,member_id,country_code,target_table,txn_count,completed_miles,pending_miles,last_redemption_date
+Cristina,3,AUS,Table_Australia,0,0,0,
+Jacob,2256,AUS,Table_Australia,0,0,0,
+Mike,1,AUS,Table_Australia,0,0,0,
+Nora,22345,CAN,Table_Canada,0,0,0,
+Rahul,2,IND,Table_India,0,0,0,
+Ravi,223458,IND,Table_India,0,0,0,
+Sameer,3,IND,Table_India,0,0,0,
+Vikas,1,IND,Table_India,0,0,0,
+Mateo,223459,PHL,Table_Philippines,0,0,0,
+Elena,223457,USA,Table_USA,2,12000,5000,2024-01-13
+John,2,USA,Table_USA,0,0,0,
+Sam,1,USA,Table_USA,0,0,0,

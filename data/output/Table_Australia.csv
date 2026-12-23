@@ -1,0 +1,4 @@
+member_name,member_id,enrollment_date,last_flight_date,tier_code,agent_name,state,country_raw,country_code,post_code,dob,is_active,member_type,age,days_since_last_flight,stale_member,source_system,source_file,row_number,file_business_date
+Cristina,3,2022-03-12,2022-03-20,SLV,,,AUS,AUS,,1998-03-12,,,28,1737,Y,EXTRACT_AUS,AUS.xlsx,4,
+Jacob,2256,2010-10-12,2012-10-13,SLV,Sam,VIC,AU,AUS,,1985-03-05,A,,41,5182,Y,SKYPOINTS_PROFILE,SKYPOINTS_MEMBERS_20240115.txt,6,2024-01-15
+Mike,1,2022-05-11,2022-08-01,PLT,,,AUS,AUS,,,,,,1603,Y,EXTRACT_AUS,AUS.xlsx,2,

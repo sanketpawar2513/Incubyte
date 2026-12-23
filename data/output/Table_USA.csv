@@ -1,0 +1,4 @@
+member_name,member_id,enrollment_date,last_flight_date,tier_code,agent_name,state,country_raw,country_code,post_code,dob,is_active,member_type,age,days_since_last_flight,stale_member,source_system,source_file,row_number,file_business_date
+Elena,223457,2010-10-12,2012-10-13,GLD,Sam,CA,USA,USA,,1985-03-05,A,,41,5182,Y,SKYPOINTS_PROFILE,SKYPOINTS_MEMBERS_20240115.txt,2,2024-01-15
+John,2,2022-01-05,2022-01-15,SLV,,,USA,USA,,,,,,1801,Y,EXTRACT_USA,USA.csv,3,
+Sam,1,2022-06-15,2022-08-20,PLT,,,USA,USA,,,,,,1584,Y,EXTRACT_USA,USA.csv,2,

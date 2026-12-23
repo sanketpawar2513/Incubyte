@@ -1,0 +1,5 @@
+member_name,member_id,enrollment_date,last_flight_date,tier_code,agent_name,state,country_raw,country_code,post_code,dob,is_active,member_type,age,days_since_last_flight,stale_member,source_system,source_file,row_number,file_business_date
+Rahul,2,2022-03-05,2022-03-10,GLD,,,IND,IND,,1982-08-13,,C,44,1747,Y,EXTRACT_IND,IND.csv,3,
+Ravi,223458,2010-10-12,2012-10-13,SLV,Sam,TN,IND,IND,,1985-03-05,A,,41,5182,Y,SKYPOINTS_PROFILE,SKYPOINTS_MEMBERS_20240115.txt,3,2024-01-15
+Sameer,3,2022-02-20,2022-02-25,GLD,,,IND,IND,,1952-08-13,,I,74,1760,Y,EXTRACT_IND,IND.csv,4,
+Vikas,1,2022-01-01,2022-06-15,SLV,,,IND,IND,,1998-12-01,,I,28,1650,Y,EXTRACT_IND,IND.csv,2,
